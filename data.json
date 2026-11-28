@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "28/11/2026 19:37:06",
+  "ultimo_aggiornamento": "28/11/2026 22:50:06",
   "millionday": {
     "13": {
       "giorno": "Martedì",
@@ -220,33 +220,33 @@
     ]
   },
   "superenalotto": {
-    "giorno": "Venerdì",
-    "data": "27/11/2026",
-    "concorso": 190,
+    "giorno": "Sabato",
+    "data": "28/11/2026",
+    "concorso": 191,
     "numeri": [
-      14,
-      22,
-      30,
-      38,
-      56,
-      85
+      4,
+      29,
+      58,
+      72,
+      76,
+      89
     ],
-    "jolly": 67,
-    "superstar": 64
+    "jolly": 2,
+    "superstar": 88
   },
   "superwinforlife": {
-    "giorno": "Venerdì",
-    "data": "27/11/2026",
-    "concorso": 178,
+    "giorno": "Sabato",
+    "data": "28/11/2026",
+    "concorso": 179,
     "numeri": [
-      5,
-      14,
-      21,
-      22,
-      25,
-      35,
-      61,
-      75
+      6,
+      17,
+      20,
+      29,
+      36,
+      44,
+      47,
+      61
     ]
   },
   "sivincetutto": {
