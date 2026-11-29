@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "29/11/2026 19:57:34",
+  "ultimo_aggiornamento": "29/11/2026 22:53:32",
   "millionday": {
     "13": {
       "giorno": "Domenica",
@@ -21,22 +21,22 @@
       ]
     },
     "2030": {
-      "giorno": "Sabato",
-      "data": "28/11/2026",
-      "concorso": 664,
+      "giorno": "Domenica",
+      "data": "29/11/2026",
+      "concorso": 666,
       "numeri": [
-        3,
+        8,
+        9,
         12,
-        21,
-        40,
-        43
+        33,
+        40
       ],
       "extra": [
-        16,
-        23,
-        24,
-        31,
-        47
+        10,
+        14,
+        22,
+        25,
+        52
       ]
     }
   },
@@ -236,18 +236,18 @@
     "superstar": 88
   },
   "superwinforlife": {
-    "giorno": "Sabato",
-    "data": "28/11/2026",
-    "concorso": 179,
+    "giorno": "Domenica",
+    "data": "29/11/2026",
+    "concorso": 180,
     "numeri": [
-      6,
-      17,
+      14,
       20,
-      29,
-      36,
-      44,
-      47,
-      61
+      32,
+      37,
+      43,
+      64,
+      86,
+      88
     ]
   },
   "sivincetutto": {
@@ -264,14 +264,14 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Sabato",
-    "data": "28/11/2026",
-    "concorso": 332,
+    "giorno": "Domenica",
+    "data": "29/11/2026",
+    "concorso": 333,
     "numeri": [
-      16,
-      27,
-      31,
-      33,
+      6,
+      7,
+      19,
+      23,
       40
     ]
   },
