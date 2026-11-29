@@ -17,7 +17,8 @@ HEADERS = {
 
 DATA_FILE = Path("data.json")
 
-URL_MILLIONDAY = "https://www.estrazioni.it/millionday/"
+URL_MILLIONDAY = "https://www.totofortuna.it/estrazioni-millionday.php"
+URL_LOTTO = "https://www.xamig.com/lotto/ultima-estrazione.php"
 URL_SUPERENALOTTO = "https://www.superenalotto.it/archivio-estrazioni"
 URL_SUPERWINFORLIFE = "https://www.winforlife.it/super/archivio-estrazioni"
 URL_SIVINCETUTTO = "https://www.sivincetutto.it/archivio-estrazioni"
@@ -173,159 +174,103 @@ def get_text(url, params=None):
 # --------------------------------------------------
 
 def aggiorna_millionday(dati):
+    """Legge le estrazioni MillionDAY da un archivio alternativo aggiornato."""
     try:
         html = get_text(URL_MILLIONDAY)
         soup = BeautifulSoup(html, "html.parser")
-
-        tabella = None
-
-        for t in soup.find_all("table"):
-            intestazioni = [
-                th.get_text(" ", strip=True).lower()
-                for th in t.find_all("th")
-            ]
-
-            testo_intestazioni = " ".join(intestazioni)
-
-            if (
-                "data" in testo_intestazioni
-                and "concorso" in testo_intestazioni
-                and "numeri estratti" in testo_intestazioni
-                and "extra" in testo_intestazioni
-            ):
-                tabella = t
-                break
-
-        if tabella is None:
-            raise RuntimeError(
-                "Tabella estrazioni MillionDAY non trovata"
-            )
-
         estrazioni = []
 
-        for riga in tabella.select("tbody tr"):
-            celle = riga.find_all("td")
-
-            if len(celle) < 4:
+        for riga in soup.find_all("tr"):
+            testo = riga.get_text(" ", strip=True)
+            m = re.search(
+                r"^(\d{2}/\d{2}/\d{4})\s+(\d+)\b",
+                testo
+            )
+            if not m:
                 continue
 
-            data_it = celle[0].get_text(
-                " ",
-                strip=True
-            )
-
-            concorso_txt = celle[1].get_text(
-                " ",
-                strip=True
-            )
-
-            numeri = [
-                int(x.get_text(strip=True))
-                for x in celle[2].select(".pallina")
+            data_it = m.group(1)
+            concorso = int(m.group(2))
+            resto = testo[m.end():]
+            numeri_riga = [
+                int(x) for x in re.findall(r"\b\d{1,2}\b", resto)
             ]
 
-            extra = [
-                int(x.get_text(strip=True))
-                for x in celle[3].select(".pallina")
-            ]
-
-            if not re.fullmatch(
-                r"\d{2}/\d{2}/\d{4}",
-                data_it
-            ):
+            # Una riga valida deve contenere 5 numeri + 5 Extra.
+            if len(numeri_riga) < 10:
                 continue
-
-            if not concorso_txt.isdigit():
+            numeri = numeri_riga[:5]
+            extra = numeri_riga[5:10]
+            if not all(1 <= n <= 55 for n in numeri + extra):
                 continue
-
-            if len(numeri) != 5 or len(extra) != 5:
+            if len(set(numeri)) != 5 or len(set(extra)) != 5:
                 continue
 
             estrazioni.append({
                 "data": data_it,
-                "concorso": int(concorso_txt),
+                "concorso": concorso,
                 "numeri": numeri,
                 "extra": extra
             })
 
         if not estrazioni:
-            raise RuntimeError(
-                "Nessuna estrazione MillionDAY valida"
-            )
+            raise RuntimeError("Nessuna riga MillionDAY valida trovata")
 
-        # Raggruppiamo per data
+        # Raggruppa le estrazioni per data e ordina per numero concorso.
         per_data = {}
-
         for e in estrazioni:
-            per_data.setdefault(
-                e["data"],
-                []
-            ).append(e)
+            per_data.setdefault(e["data"], []).append(e)
 
-        # Data più recente
         data_recente = max(
-            per_data.keys(),
-            key=lambda d: datetime.strptime(
-                d,
-                "%d/%m/%Y"
+            per_data,
+            key=lambda d: datetime.strptime(d, "%d/%m/%Y")
+        )
+        giorno_estrazioni = sorted(
+            per_data[data_recente], key=lambda e: e["concorso"]
+        )
+
+        archivio = dati.setdefault("millionday", {})
+
+        def aggiorna_slot(chiave, estrazione):
+            precedente = archivio.get(chiave, {})
+            nuova_chiave = (
+                datetime.strptime(estrazione["data"], "%d/%m/%Y"),
+                int(estrazione["concorso"])
             )
-        )
+            vecchia_chiave = None
+            if precedente.get("data") and precedente.get("concorso"):
+                try:
+                    vecchia_chiave = (
+                        datetime.strptime(precedente["data"], "%d/%m/%Y"),
+                        int(precedente["concorso"])
+                    )
+                except (ValueError, TypeError):
+                    vecchia_chiave = None
 
-        estrazioni_oggi = per_data[
-            data_recente
-        ]
+            # Non sostituire mai un'estrazione più recente con una più vecchia.
+            if vecchia_chiave is None or nuova_chiave >= vecchia_chiave:
+                archivio[chiave] = {
+                    "giorno": giorno_italiano(estrazione["data"]),
+                    "data": estrazione["data"],
+                    "concorso": estrazione["concorso"],
+                    "numeri": estrazione["numeri"],
+                    "extra": estrazione["extra"]
+                }
 
-        estrazioni_oggi.sort(
-            key=lambda e: e["concorso"]
-        )
-
-        dati.setdefault(
-            "millionday",
-            {}
-        )
-
-        # 13:00 = primo concorso della giornata
-        e13 = estrazioni_oggi[0]
-
-        dati["millionday"]["13"] = {
-            "giorno": giorno_italiano(
-                e13["data"]
-            ),
-            "data": e13["data"],
-            "concorso": e13["concorso"],
-            "numeri": e13["numeri"],
-            "extra": e13["extra"]
-        }
-
-        # 20:30
-        if len(estrazioni_oggi) >= 2:
-            e20 = estrazioni_oggi[1]
-
-            dati["millionday"]["2030"] = {
-                "giorno": giorno_italiano(
-                    e20["data"]
-                ),
-                "data": e20["data"],
-                "concorso": e20["concorso"],
-                "numeri": e20["numeri"],
-                "extra": e20["extra"]
-            }
+        # Il primo concorso del giorno è quello delle 13:00;
+        # il secondo è quello delle 20:30.
+        aggiorna_slot("13", giorno_estrazioni[0])
+        if len(giorno_estrazioni) >= 2:
+            aggiorna_slot("2030", giorno_estrazioni[1])
 
         print(
-            "MillionDAY OK:",
-            data_recente,
-            "- concorsi:",
-            [
-                e["concorso"]
-                for e in estrazioni_oggi
-            ]
+            "MillionDAY OK:", data_recente,
+            "- concorsi:", [e["concorso"] for e in giorno_estrazioni],
+            "- fonte:", URL_MILLIONDAY
         )
 
     except Exception as e:
-        print(
-            "ATTENZIONE MillionDAY:",
-            repr(e)
-        )
+        print("ATTENZIONE MillionDAY:", repr(e))
 
 # --------------------------------------------------
 # CALCOLO NUMERO CONCORSO LOTTO
@@ -552,90 +497,101 @@ def parse_adm(
     }
 
 
-def aggiorna_lotto_adm(
-    dati
-):
-    oggi = datetime.now(
-        ZoneInfo("Europe/Rome")
-    ).date()
+def aggiorna_lotto_adm(dati):
+    """Recupera l'ultima estrazione Lotto e Simbolotto dall'archivio Xamig."""
+    html = get_text(URL_LOTTO)
+    soup = BeautifulSoup(html, "html.parser")
+    testo = soup.get_text(" ", strip=True)
 
-    teorico = concorso_teorico_anno(
-        oggi
+    intestazione = re.search(
+        r"Concorso\s+n[.]?\s*(\d+)\s+di\s+.*?(\d{2}/\d{2}/\d{4})",
+        testo,
+        re.I
     )
+    if not intestazione:
+        raise RuntimeError("Numero concorso/data Lotto non trovati")
 
-    # Proviamo alcuni concorsi
-    # attorno a quello teorico.
-    candidati = [
-        teorico + 2,
-        teorico + 1,
-        teorico,
-        teorico - 1,
-        teorico - 2,
-        teorico - 3,
-        teorico - 4
-    ]
+    concorso = int(intestazione.group(1))
+    data_estrazione = intestazione.group(2)
+    data_dt = datetime.strptime(data_estrazione, "%d/%m/%Y").date()
+    oggi = datetime.now(ZoneInfo("Europe/Rome")).date()
+    if data_dt > oggi:
+        raise RuntimeError("La fonte Lotto ha restituito una data futura")
 
-    ultimo_valido = None
-
-    for concorso in candidati:
-
-        if concorso <= 0:
+    ruote = {}
+    for riga in soup.find_all("tr"):
+        celle = [c.get_text(" ", strip=True) for c in riga.find_all(["th", "td"])]
+        if len(celle) < 6:
             continue
-
+        nome_ruota = celle[0].strip().title()
+        if nome_ruota not in [r.title() for r in RUOTE]:
+            continue
         try:
-            testo = scarica_concorso_adm(
-                oggi.year,
-                concorso
-            )
+            numeri = [int(re.search(r"\d{1,2}", c).group()) for c in celle[1:6]]
+        except (AttributeError, ValueError):
+            continue
+        if len(numeri) == 5 and all(1 <= n <= 90 for n in numeri):
+            ruote[nome_ruota] = {
+                "numeri": numeri,
+                # Il Numero Oro del Lotto è il quinto estratto della ruota.
+                "oro": numeri[4]
+            }
 
-            risultato = parse_adm(
-                testo
-            )
+    mancanti = [r.title() for r in RUOTE if r.title() not in ruote]
+    if mancanti:
+        raise RuntimeError("Ruote Lotto mancanti: " + ", ".join(mancanti))
 
-            data_dt = datetime.strptime(
-                risultato["lotto"]["data"],
-                "%d/%m/%Y"
-            ).date()
-
-            # niente estrazioni future
-            if data_dt > oggi:
-                continue
-
-            if (
-                ultimo_valido is None
-                or data_dt >
-                ultimo_valido[0]
-            ):
-                ultimo_valido = (
-                    data_dt,
-                    risultato
-                )
-
-        except Exception as e:
-            print(
-                f"Concorso {concorso}:",
-                repr(e)
-            )
-
-    if ultimo_valido is None:
-        raise RuntimeError(
-            "Nessun concorso ADM valido"
-        )
-
-    risultato = ultimo_valido[1]
-
-    dati["lotto"] = (
-        risultato["lotto"]
+    m_simbolotto = re.search(
+        r"Estratti\s+Simbolotto.*?associato\s+alla\s+ruota\s+di\s+([A-Za-zÀ-ÿ]+).*?"
+        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
+        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
+        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
+        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
+        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+",
+        testo,
+        re.I | re.S
     )
+    if not m_simbolotto:
+        raise RuntimeError("I cinque numeri Simbolotto non sono stati trovati")
 
-    dati["simbolotto"] = (
-        risultato["simbolotto"]
-    )
+    ruota_simbolotto = m_simbolotto.group(1).title()
+    simbolotto_numeri = [int(m_simbolotto.group(i)) for i in range(2, 7)]
+    if len(set(simbolotto_numeri)) != 5 or not all(1 <= n <= 45 for n in simbolotto_numeri):
+        raise RuntimeError("Combinazione Simbolotto non valida")
+
+    risultato = {
+        "lotto": {
+            "giorno": giorno_italiano(data_estrazione),
+            "data": data_estrazione,
+            "concorso": str(concorso),
+            "ruote": ruote
+        },
+        "simbolotto": {
+            "ruota": ruota_simbolotto,
+            "numeri": simbolotto_numeri,
+            "simboli": [SIMBOLI[n] for n in simbolotto_numeri]
+        }
+    }
+
+    # Protezione anti-regressione: non sostituire dati già più recenti.
+    precedente = dati.get("lotto", {})
+    if precedente.get("data"):
+        try:
+            data_precedente = datetime.strptime(precedente["data"], "%d/%m/%Y").date()
+            concorso_precedente = int(precedente.get("concorso", 0))
+            if (data_dt, concorso) < (data_precedente, concorso_precedente):
+                print("Lotto: fonte più vecchia dei dati salvati, mantengo i dati esistenti")
+                return
+        except (ValueError, TypeError):
+            pass
+
+    dati["lotto"] = risultato["lotto"]
+    dati["simbolotto"] = risultato["simbolotto"]
 
     print(
-        "Lotto ADM:",
-        dati["lotto"]["concorso"],
-        dati["lotto"]["data"]
+        "Lotto OK:", concorso, data_estrazione,
+        "- ruote:", len(ruote),
+        "- Simbolotto:", ruota_simbolotto, simbolotto_numeri
     )
 
 
