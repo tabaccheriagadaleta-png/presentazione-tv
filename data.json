@@ -1,23 +1,23 @@
 {
-  "ultimo_aggiornamento": "07/12/2026 00:54:50",
+  "ultimo_aggiornamento": "07/12/2026 17:26:35",
   "millionday": {
     "13": {
-      "giorno": "Domenica",
-      "data": "06/12/2026",
-      "concorso": 679,
+      "giorno": "Lunedì",
+      "data": "07/12/2026",
+      "concorso": 681,
       "numeri": [
-        13,
-        18,
-        24,
-        29,
-        37
+        12,
+        14,
+        27,
+        40,
+        49
       ],
       "extra": [
-        8,
-        10,
-        12,
-        17,
-        35
+        19,
+        36,
+        37,
+        43,
+        55
       ]
     },
     "2030": {
@@ -236,18 +236,18 @@
     "superstar": 32
   },
   "superwinforlife": {
-    "giorno": "Sabato",
-    "data": "05/12/2026",
-    "concorso": 186,
+    "giorno": "Domenica",
+    "data": "06/12/2026",
+    "concorso": 187,
     "numeri": [
-      22,
+      16,
       23,
+      24,
+      31,
+      40,
       47,
-      50,
-      58,
-      66,
-      72,
-      90
+      84,
+      88
     ]
   },
   "sivincetutto": {
