@@ -1,42 +1,42 @@
 {
-  "ultimo_aggiornamento": "10/12/2026 08:20:06",
+  "ultimo_aggiornamento": "10/12/2026 21:22:18",
   "millionday": {
     "13": {
-      "giorno": "Mercoledì",
-      "data": "09/12/2026",
-      "concorso": 685,
+      "giorno": "Giovedì",
+      "data": "10/12/2026",
+      "concorso": 687,
       "numeri": [
-        13,
-        19,
-        32,
+        33,
+        34,
         41,
-        49
+        48,
+        53
       ],
       "extra": [
-        11,
         14,
-        17,
-        39,
-        45
+        23,
+        37,
+        38,
+        49
       ]
     },
     "2030": {
-      "giorno": "Mercoledì",
-      "data": "09/12/2026",
-      "concorso": 686,
+      "giorno": "Giovedì",
+      "data": "10/12/2026",
+      "concorso": 688,
       "numeri": [
-        3,
+        5,
         24,
-        37,
-        49,
+        44,
+        45,
         53
       ],
       "extra": [
         8,
-        15,
-        23,
-        48,
-        50
+        14,
+        27,
+        49,
+        51
       ]
     }
   },
