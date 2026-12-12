@@ -1,42 +1,42 @@
 {
-  "ultimo_aggiornamento": "12/12/2026 10:09:52",
+  "ultimo_aggiornamento": "12/12/2026 21:14:10",
   "millionday": {
     "13": {
-      "giorno": "Venerdì",
-      "data": "11/12/2026",
-      "concorso": 689,
+      "giorno": "Sabato",
+      "data": "12/12/2026",
+      "concorso": 691,
       "numeri": [
-        8,
-        16,
-        18,
-        38,
-        49
+        9,
+        22,
+        30,
+        35,
+        45
       ],
       "extra": [
-        1,
-        10,
-        15,
-        40,
-        47
+        2,
+        19,
+        23,
+        27,
+        40
       ]
     },
     "2030": {
-      "giorno": "Venerdì",
-      "data": "11/12/2026",
-      "concorso": 690,
+      "giorno": "Sabato",
+      "data": "12/12/2026",
+      "concorso": 692,
       "numeri": [
-        9,
-        21,
-        33,
-        35,
-        46
+        2,
+        10,
+        14,
+        20,
+        30
       ],
       "extra": [
-        11,
-        31,
-        32,
-        36,
-        51
+        3,
+        17,
+        19,
+        27,
+        55
       ]
     }
   },
@@ -221,33 +221,33 @@
     ]
   },
   "superenalotto": {
-    "giorno": "Venerdì",
-    "data": "11/12/2026",
-    "concorso": 197,
+    "giorno": "Sabato",
+    "data": "12/12/2026",
+    "concorso": 198,
     "numeri": [
-      3,
-      28,
-      37,
-      39,
-      67,
-      90
+      13,
+      32,
+      42,
+      50,
+      55,
+      79
     ],
-    "jolly": 84,
-    "superstar": 72
+    "jolly": 52,
+    "superstar": 85
   },
   "superwinforlife": {
-    "giorno": "Venerdì",
-    "data": "11/12/2026",
-    "concorso": 192,
+    "giorno": "Sabato",
+    "data": "12/12/2026",
+    "concorso": 193,
     "numeri": [
+      2,
+      23,
+      24,
       30,
+      33,
       35,
-      44,
-      50,
-      54,
-      63,
-      64,
-      90
+      53,
+      68
     ]
   },
   "sivincetutto": {
