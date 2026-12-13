@@ -1,42 +1,42 @@
 {
-  "ultimo_aggiornamento": "13/12/2026 08:18:46",
+  "ultimo_aggiornamento": "13/12/2026 20:34:56",
   "millionday": {
     "13": {
-      "giorno": "Sabato",
-      "data": "12/12/2026",
-      "concorso": 691,
+      "giorno": "Domenica",
+      "data": "13/12/2026",
+      "concorso": 693,
       "numeri": [
-        9,
-        22,
+        3,
+        6,
         30,
-        35,
-        45
+        41,
+        52
       ],
       "extra": [
-        2,
-        19,
-        23,
-        27,
-        40
+        33,
+        34,
+        37,
+        42,
+        51
       ]
     },
     "2030": {
-      "giorno": "Sabato",
-      "data": "12/12/2026",
-      "concorso": 692,
+      "giorno": "Domenica",
+      "data": "13/12/2026",
+      "concorso": 694,
       "numeri": [
-        2,
-        10,
-        14,
-        20,
-        30
+        7,
+        18,
+        39,
+        54,
+        55
       ],
       "extra": [
-        3,
-        17,
+        1,
+        5,
+        9,
         19,
-        27,
-        55
+        36
       ]
     }
   },
@@ -236,18 +236,18 @@
     "superstar": 85
   },
   "superwinforlife": {
-    "giorno": "Sabato",
-    "data": "12/12/2026",
-    "concorso": 193,
+    "giorno": "Domenica",
+    "data": "13/12/2026",
+    "concorso": 194,
     "numeri": [
-      2,
-      23,
-      24,
       30,
-      33,
-      35,
-      53,
-      68
+      42,
+      50,
+      59,
+      78,
+      84,
+      86,
+      89
     ]
   },
   "sivincetutto": {
@@ -264,15 +264,15 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Sabato",
-    "data": "12/12/2026",
-    "concorso": 346,
+    "giorno": "Domenica",
+    "data": "13/12/2026",
+    "concorso": 347,
     "numeri": [
-      4,
-      15,
-      18,
-      24,
-      31
+      12,
+      25,
+      30,
+      32,
+      35
     ]
   },
   "eurojackpot": {
