@@ -1,42 +1,42 @@
 {
-  "ultimo_aggiornamento": "14/12/2026 08:22:32",
+  "ultimo_aggiornamento": "14/12/2026 22:45:12",
   "millionday": {
     "13": {
-      "giorno": "Domenica",
-      "data": "13/12/2026",
-      "concorso": 693,
+      "giorno": "Lunedì",
+      "data": "14/12/2026",
+      "concorso": 695,
       "numeri": [
-        3,
-        6,
+        11,
+        22,
+        26,
         30,
-        41,
-        52
+        46
       ],
       "extra": [
-        33,
-        34,
-        37,
-        42,
-        51
+        2,
+        15,
+        17,
+        25,
+        48
       ]
     },
     "2030": {
-      "giorno": "Domenica",
-      "data": "13/12/2026",
-      "concorso": 694,
+      "giorno": "Lunedì",
+      "data": "14/12/2026",
+      "concorso": 696,
       "numeri": [
         7,
-        18,
-        39,
-        54,
-        55
+        19,
+        20,
+        40,
+        50
       ],
       "extra": [
         1,
-        5,
-        9,
-        19,
-        36
+        6,
+        16,
+        22,
+        34
       ]
     }
   },
@@ -221,33 +221,33 @@
     ]
   },
   "superenalotto": {
-    "giorno": "Sabato",
-    "data": "12/12/2026",
-    "concorso": 198,
+    "giorno": "Lunedì",
+    "data": "14/12/2026",
+    "concorso": 199,
     "numeri": [
-      13,
-      32,
+      7,
+      21,
       42,
-      50,
-      55,
-      79
+      56,
+      60,
+      81
     ],
-    "jolly": 52,
-    "superstar": 85
+    "jolly": 24,
+    "superstar": 7
   },
   "superwinforlife": {
-    "giorno": "Domenica",
-    "data": "13/12/2026",
-    "concorso": 194,
+    "giorno": "Lunedì",
+    "data": "14/12/2026",
+    "concorso": 195,
     "numeri": [
-      30,
-      42,
+      10,
+      14,
+      41,
       50,
-      59,
-      78,
-      84,
-      86,
-      89
+      53,
+      63,
+      72,
+      78
     ]
   },
   "sivincetutto": {
@@ -264,15 +264,15 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Domenica",
-    "data": "13/12/2026",
-    "concorso": 347,
+    "giorno": "Lunedì",
+    "data": "14/12/2026",
+    "concorso": 348,
     "numeri": [
-      12,
-      25,
-      30,
-      32,
-      35
+      4,
+      10,
+      15,
+      33,
+      40
     ]
   },
   "eurojackpot": {
