@@ -2894,6 +2894,28 @@ body{
 #videoPromozionaleSchermo.schermo-tv-nascosta{
     display:none !important;
 }
+
+/* LOCANDINA NATALIZIA A SCHERMO INTERO */
+#immagineNataleSchermo{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    background:#000;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+#immagineNataleSchermo img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+#immagineNataleSchermo.schermo-tv-nascosta{
+    display:none !important;
+}
    
 </style>
 
@@ -3571,6 +3593,11 @@ id="simboli">
 <!-- VIDEO PROMOZIONALE -->
 <div id="videoPromozionaleSchermo" class="schermo-tv-nascosta">
     <video id="videoPromozionale" src="video-promozionale.mp4" muted playsinline preload="auto"></video>
+</div>
+
+<!-- LOCANDINA NATALIZIA -->
+<div id="immagineNataleSchermo" class="schermo-tv-nascosta">
+    <img src="auguri-natale-gadaleta.jpg" alt="Auguri di Buon Natale - Tabaccheria Gadaleta">
 </div>
 
 <!-- =====================================================
@@ -4907,14 +4934,15 @@ setInterval(
 
 );
 
-/* CICLO TV: SCHERMATA 1 -> SCHERMATA 2 -> VIDEO */
+/* CICLO TV: SCHERMATA 1 -> SCHERMATA 2 -> VIDEO -> LOCANDINA NATALE */
 function avviaRotazioneSchermate(){
     var schermata1 = document.querySelector("body > .schermo:first-of-type");
     var schermata2 = document.getElementById("schermo2");
     var contenitoreVideo = document.getElementById("videoPromozionaleSchermo");
     var video = document.getElementById("videoPromozionale");
+    var immagineNatale = document.getElementById("immagineNataleSchermo");
 
-    if(!schermata1 || !schermata2 || !contenitoreVideo || !video){
+    if(!schermata1 || !schermata2 || !contenitoreVideo || !video || !immagineNatale){
         console.log("Ciclo TV: elemento non trovato");
         return;
     }
@@ -4926,6 +4954,7 @@ function avviaRotazioneSchermate(){
         video.pause();
         video.currentTime = 0;
         contenitoreVideo.classList.add("schermo-tv-nascosta");
+        immagineNatale.classList.add("schermo-tv-nascosta");
         schermata2.classList.add("schermo-tv-nascosta");
         schermata1.classList.remove("schermo-tv-nascosta");
         timerSchermata = setTimeout(mostraSchermata2, 35000);
@@ -4935,6 +4964,7 @@ function avviaRotazioneSchermate(){
         clearTimeout(timerSchermata);
         schermata1.classList.add("schermo-tv-nascosta");
         contenitoreVideo.classList.add("schermo-tv-nascosta");
+        immagineNatale.classList.add("schermo-tv-nascosta");
         schermata2.classList.remove("schermo-tv-nascosta");
         timerSchermata = setTimeout(mostraVideo, 35000);
     }
@@ -4943,6 +4973,7 @@ function avviaRotazioneSchermate(){
         clearTimeout(timerSchermata);
         schermata1.classList.add("schermo-tv-nascosta");
         schermata2.classList.add("schermo-tv-nascosta");
+        immagineNatale.classList.add("schermo-tv-nascosta");
         contenitoreVideo.classList.remove("schermo-tv-nascosta");
         video.currentTime = 0;
         var avvio = video.play();
@@ -4953,10 +4984,20 @@ function avviaRotazioneSchermate(){
         }
     }
 
-    video.addEventListener("ended", mostraSchermata1);
+    function mostraImmagineNatale(){
+        clearTimeout(timerSchermata);
+        video.pause();
+        schermata1.classList.add("schermo-tv-nascosta");
+        schermata2.classList.add("schermo-tv-nascosta");
+        contenitoreVideo.classList.add("schermo-tv-nascosta");
+        immagineNatale.classList.remove("schermo-tv-nascosta");
+        timerSchermata = setTimeout(mostraSchermata1, 15000);
+    }
+
+    video.addEventListener("ended", mostraImmagineNatale);
     video.addEventListener("error", function(){
         console.log("Errore caricamento video-promozionale.mp4");
-        mostraSchermata1();
+        mostraImmagineNatale();
     });
     mostraSchermata1();
 }
