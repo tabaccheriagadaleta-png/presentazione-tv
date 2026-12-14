@@ -2871,6 +2871,29 @@ body{
 .schermo-tv-nascosta{
     display:none !important;
 }
+
+/* VIDEO PROMOZIONALE A SCHERMO INTERO */
+#videoPromozionaleSchermo{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    background:#000;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+#videoPromozionaleSchermo video{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+}
+#videoPromozionaleSchermo.schermo-tv-nascosta{
+    display:none !important;
+}
    
 </style>
 
@@ -3543,6 +3566,11 @@ id="simboli">
 </div>
 
 
+</div>
+
+<!-- VIDEO PROMOZIONALE -->
+<div id="videoPromozionaleSchermo" class="schermo-tv-nascosta">
+    <video id="videoPromozionale" src="video-promozionale.mp4" muted playsinline preload="auto"></video>
 </div>
 
 <!-- =====================================================
@@ -4879,73 +4907,62 @@ setInterval(
 
 );
 
-/* --------------------------------------------------
-   ROTAZIONE AUTOMATICA SCHERMATE - 35 SECONDI
--------------------------------------------------- */
-
+/* CICLO TV: SCHERMATA 1 -> SCHERMATA 2 -> VIDEO */
 function avviaRotazioneSchermate(){
+    var schermata1 = document.querySelector("body > .schermo:first-of-type");
+    var schermata2 = document.getElementById("schermo2");
+    var contenitoreVideo = document.getElementById("videoPromozionaleSchermo");
+    var video = document.getElementById("videoPromozionale");
 
-    var schermata1 = document.querySelector(
-        "body > .schermo:first-of-type"
-    );
-
-    var schermata2 = document.querySelector(
-        ".schermo2"
-    );
-
-    if(!schermata1 || !schermata2){
-        console.log(
-            "Rotazione schermate: schermate non trovate"
-        );
+    if(!schermata1 || !schermata2 || !contenitoreVideo || !video){
+        console.log("Ciclo TV: elemento non trovato");
         return;
     }
 
-    /* All'avvio mostriamo la schermata 1 */
-    schermata1.classList.remove(
-        "schermo-tv-nascosta"
-    );
+    var timerSchermata;
 
-    schermata2.classList.add(
-        "schermo-tv-nascosta"
-    );
+    function mostraSchermata1(){
+        clearTimeout(timerSchermata);
+        video.pause();
+        video.currentTime = 0;
+        contenitoreVideo.classList.add("schermo-tv-nascosta");
+        schermata2.classList.add("schermo-tv-nascosta");
+        schermata1.classList.remove("schermo-tv-nascosta");
+        timerSchermata = setTimeout(mostraSchermata2, 35000);
+    }
 
-    var mostraSchermata1 = true;
+    function mostraSchermata2(){
+        clearTimeout(timerSchermata);
+        schermata1.classList.add("schermo-tv-nascosta");
+        contenitoreVideo.classList.add("schermo-tv-nascosta");
+        schermata2.classList.remove("schermo-tv-nascosta");
+        timerSchermata = setTimeout(mostraVideo, 35000);
+    }
 
-    setInterval(function(){
-
-        if(mostraSchermata1){
-
-            schermata1.classList.add(
-                "schermo-tv-nascosta"
-            );
-
-            schermata2.classList.remove(
-                "schermo-tv-nascosta"
-            );
-
-            mostraSchermata1 = false;
-
-        }else{
-
-            schermata2.classList.add(
-                "schermo-tv-nascosta"
-            );
-
-            schermata1.classList.remove(
-                "schermo-tv-nascosta"
-            );
-
-            mostraSchermata1 = true;
+    function mostraVideo(){
+        clearTimeout(timerSchermata);
+        schermata1.classList.add("schermo-tv-nascosta");
+        schermata2.classList.add("schermo-tv-nascosta");
+        contenitoreVideo.classList.remove("schermo-tv-nascosta");
+        video.currentTime = 0;
+        var avvio = video.play();
+        if(avvio && typeof avvio.catch === "function"){
+            avvio.catch(function(errore){
+                console.log("Riproduzione video non avviata:", errore);
+            });
         }
+    }
 
-    }, 35000);
+    video.addEventListener("ended", mostraSchermata1);
+    video.addEventListener("error", function(){
+        console.log("Errore caricamento video-promozionale.mp4");
+        mostraSchermata1();
+    });
+    mostraSchermata1();
 }
 
-window.addEventListener(
-    "load",
-    avviaRotazioneSchermate
-);
-   
+window.addEventListener("load", avviaRotazioneSchermate);
+
 </script>
 
 
