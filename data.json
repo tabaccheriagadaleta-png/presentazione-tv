@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "15/12/2026 14:41:45",
+  "ultimo_aggiornamento": "16/12/2026 01:48:33",
   "millionday": {
     "13": {
       "giorno": "Martedì",
@@ -21,233 +21,233 @@
       ]
     },
     "2030": {
-      "giorno": "Lunedì",
-      "data": "14/12/2026",
-      "concorso": 696,
+      "giorno": "Martedì",
+      "data": "15/12/2026",
+      "concorso": 698,
       "numeri": [
-        7,
-        19,
-        20,
-        40,
-        50
+        2,
+        8,
+        14,
+        39,
+        45
       ],
       "extra": [
-        1,
-        6,
-        16,
-        22,
-        34
+        3,
+        34,
+        41,
+        46,
+        55
       ]
     }
   },
   "lotto": {
-    "giorno": "Sabato",
-    "data": "12/12/2026",
-    "concorso": "199",
+    "giorno": "Martedì",
+    "data": "15/12/2026",
+    "concorso": "200",
     "ruote": {
       "Bari": {
         "numeri": [
-          3,
-          6,
-          37,
-          72,
-          8
+          38,
+          70,
+          77,
+          14,
+          1
         ],
-        "oro": 8
+        "oro": 1
       },
       "Cagliari": {
         "numeri": [
+          31,
+          72,
           42,
-          27,
-          69,
-          10,
+          8,
           48
         ],
         "oro": 48
       },
       "Firenze": {
         "numeri": [
-          79,
+          3,
+          87,
+          71,
           17,
-          69,
-          70,
+          48
+        ],
+        "oro": 48
+      },
+      "Genova": {
+        "numeri": [
+          17,
+          53,
+          45,
+          52,
           67
         ],
         "oro": 67
       },
-      "Genova": {
-        "numeri": [
-          24,
-          15,
-          23,
-          75,
-          50
-        ],
-        "oro": 50
-      },
       "Milano": {
         "numeri": [
-          36,
-          59,
-          39,
-          14,
-          19
+          57,
+          23,
+          32,
+          90,
+          5
         ],
-        "oro": 19
+        "oro": 5
       },
       "Napoli": {
         "numeri": [
-          12,
-          16,
-          36,
-          30,
-          53
+          69,
+          23,
+          68,
+          47,
+          58
         ],
-        "oro": 53
+        "oro": 58
       },
       "Palermo": {
         "numeri": [
-          77,
-          49,
-          47,
-          75,
-          18
+          73,
+          81,
+          2,
+          11,
+          10
         ],
-        "oro": 18
+        "oro": 10
       },
       "Roma": {
         "numeri": [
-          59,
-          31,
-          53,
-          83,
-          35
-        ],
-        "oro": 35
-      },
-      "Torino": {
-        "numeri": [
-          88,
-          33,
-          83,
-          23,
-          50
-        ],
-        "oro": 50
-      },
-      "Venezia": {
-        "numeri": [
-          46,
-          48,
-          30,
-          84,
+          75,
+          67,
+          68,
+          24,
           29
         ],
         "oro": 29
       },
+      "Torino": {
+        "numeri": [
+          64,
+          65,
+          35,
+          79,
+          28
+        ],
+        "oro": 28
+      },
+      "Venezia": {
+        "numeri": [
+          60,
+          44,
+          1,
+          38,
+          4
+        ],
+        "oro": 4
+      },
       "Nazionale": {
         "numeri": [
-          2,
-          25,
-          4,
-          31,
-          7
+          89,
+          16,
+          87,
+          73,
+          23
         ],
-        "oro": 7
+        "oro": 23
       }
     }
   },
   "10elotto": {
     "numeri": [
       3,
-      6,
-      12,
-      15,
-      16,
       17,
-      24,
-      27,
-      31,
-      33,
-      36,
-      37,
-      42,
-      46,
-      48,
-      49,
-      59,
-      77,
-      79,
-      88
-    ],
-    "oro": 3,
-    "doppio_oro": [
-      3,
-      6
-    ],
-    "extra": [
-      8,
-      10,
-      14,
       23,
-      30,
-      39,
-      47,
+      31,
+      38,
+      44,
       53,
+      57,
+      60,
+      64,
+      65,
       67,
       69,
       70,
       72,
+      73,
       75,
-      83,
-      84
+      77,
+      81,
+      87
+    ],
+    "oro": 38,
+    "doppio_oro": [
+      38,
+      70
+    ],
+    "extra": [
+      1,
+      2,
+      8,
+      11,
+      14,
+      24,
+      32,
+      35,
+      42,
+      45,
+      47,
+      52,
+      68,
+      71,
+      90
     ]
   },
   "simbolotto": {
     "ruota": "Venezia",
     "numeri": [
-      30,
-      42,
-      37,
-      5,
-      26
+      13,
+      4,
+      26,
+      15,
+      40
     ],
     "simboli": [
-      "Cacio",
-      "Caffè",
-      "Piano",
-      "Mano",
-      "Elmo"
+      "Rana",
+      "Maiale",
+      "Elmo",
+      "Ragazzo",
+      "Quadro"
     ]
   },
   "superenalotto": {
-    "giorno": "Lunedì",
-    "data": "14/12/2026",
-    "concorso": 199,
+    "giorno": "Martedì",
+    "data": "15/12/2026",
+    "concorso": 200,
     "numeri": [
-      7,
-      21,
-      42,
-      56,
-      60,
-      81
+      1,
+      11,
+      27,
+      39,
+      71,
+      80
     ],
-    "jolly": 24,
-    "superstar": 7
+    "jolly": 66,
+    "superstar": 11
   },
   "superwinforlife": {
-    "giorno": "Lunedì",
-    "data": "14/12/2026",
-    "concorso": 195,
+    "giorno": "Martedì",
+    "data": "15/12/2026",
+    "concorso": 196,
     "numeri": [
-      10,
-      14,
-      41,
-      50,
-      53,
-      63,
-      72,
-      78
+      7,
+      15,
+      16,
+      17,
+      24,
+      25,
+      49,
+      53
     ]
   },
   "sivincetutto": {
@@ -264,31 +264,31 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Lunedì",
-    "data": "14/12/2026",
-    "concorso": 348,
+    "giorno": "Martedì",
+    "data": "15/12/2026",
+    "concorso": 349,
     "numeri": [
-      4,
-      10,
-      15,
-      33,
-      40
+      1,
+      19,
+      20,
+      24,
+      38
     ]
   },
   "eurojackpot": {
-    "giorno": "Venerdì",
-    "data": "11/12/2026",
-    "concorso": 100,
+    "giorno": "Martedì",
+    "data": "15/12/2026",
+    "concorso": 101,
     "numeri": [
-      1,
-      21,
-      22,
+      2,
+      15,
+      17,
       27,
-      43
+      33
     ],
     "euronumeri": [
-      1,
-      2
+      2,
+      9
     ]
   }
 }
