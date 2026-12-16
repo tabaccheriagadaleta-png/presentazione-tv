@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "16/12/2026 16:40:58",
+  "ultimo_aggiornamento": "16/12/2026 21:06:48",
   "millionday": {
     "13": {
       "giorno": "Mercoledì",
@@ -21,22 +21,22 @@
       ]
     },
     "2030": {
-      "giorno": "Martedì",
-      "data": "15/12/2026",
-      "concorso": 698,
+      "giorno": "Mercoledì",
+      "data": "16/12/2026",
+      "concorso": 700,
       "numeri": [
-        2,
-        8,
-        14,
+        25,
+        27,
         39,
-        45
+        48,
+        50
       ],
       "extra": [
-        3,
-        34,
-        41,
-        46,
-        55
+        10,
+        21,
+        23,
+        30,
+        53
       ]
     }
   },
@@ -236,18 +236,18 @@
     "superstar": 11
   },
   "superwinforlife": {
-    "giorno": "Martedì",
-    "data": "15/12/2026",
-    "concorso": 196,
+    "giorno": "Mercoledì",
+    "data": "16/12/2026",
+    "concorso": 197,
     "numeri": [
-      7,
-      15,
-      16,
-      17,
-      24,
-      25,
-      49,
-      53
+      13,
+      20,
+      29,
+      30,
+      32,
+      50,
+      62,
+      87
     ]
   },
   "sivincetutto": {
