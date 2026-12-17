@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "17/12/2026 00:45:13",
+  "ultimo_aggiornamento": "17/12/2026 12:18:01",
   "millionday": {
     "13": {
       "giorno": "Mercoledì",
@@ -252,15 +252,15 @@
   },
   "sivincetutto": {
     "giorno": "Mercoledì",
-    "data": "09/12/2026",
-    "concorso": 49,
+    "data": "16/12/2026",
+    "concorso": 50,
     "numeri": [
-      7,
+      15,
       26,
-      32,
-      58,
-      65,
-      90
+      42,
+      43,
+      49,
+      63
     ]
   },
   "vincicasa": {
