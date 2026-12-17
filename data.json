@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "17/12/2026 20:12:07",
+  "ultimo_aggiornamento": "17/12/2026 22:46:45",
   "millionday": {
     "13": {
       "giorno": "Giovedì",
@@ -21,22 +21,22 @@
       ]
     },
     "2030": {
-      "giorno": "Mercoledì",
-      "data": "16/12/2026",
-      "concorso": 700,
+      "giorno": "Giovedì",
+      "data": "17/12/2026",
+      "concorso": 702,
       "numeri": [
-        25,
-        27,
-        39,
-        48,
-        50
+        1,
+        8,
+        12,
+        42,
+        44
       ],
       "extra": [
-        10,
+        9,
+        19,
         21,
-        23,
         30,
-        53
+        51
       ]
     }
   },
@@ -221,33 +221,33 @@
     ]
   },
   "superenalotto": {
-    "giorno": "Martedì",
-    "data": "15/12/2026",
-    "concorso": 200,
+    "giorno": "Giovedì",
+    "data": "17/12/2026",
+    "concorso": 201,
     "numeri": [
-      1,
-      11,
-      27,
-      39,
-      71,
-      80
+      10,
+      38,
+      41,
+      51,
+      55,
+      60
     ],
-    "jolly": 66,
-    "superstar": 11
+    "jolly": 39,
+    "superstar": 9
   },
   "superwinforlife": {
-    "giorno": "Mercoledì",
-    "data": "16/12/2026",
-    "concorso": 197,
+    "giorno": "Giovedì",
+    "data": "17/12/2026",
+    "concorso": 198,
     "numeri": [
-      13,
-      20,
+      14,
+      24,
+      27,
+      28,
       29,
-      30,
-      32,
       50,
-      62,
-      87
+      69,
+      74
     ]
   },
   "sivincetutto": {
@@ -264,14 +264,14 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Mercoledì",
-    "data": "16/12/2026",
-    "concorso": 350,
+    "giorno": "Giovedì",
+    "data": "17/12/2026",
+    "concorso": 351,
     "numeri": [
-      3,
       14,
-      26,
-      27,
+      15,
+      16,
+      25,
       28
     ]
   },
