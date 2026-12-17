@@ -1,23 +1,23 @@
 {
-  "ultimo_aggiornamento": "17/12/2026 12:18:01",
+  "ultimo_aggiornamento": "17/12/2026 18:00:47",
   "millionday": {
     "13": {
-      "giorno": "Mercoledì",
-      "data": "16/12/2026",
-      "concorso": 699,
+      "giorno": "Giovedì",
+      "data": "17/12/2026",
+      "concorso": 701,
       "numeri": [
-        18,
+        11,
+        16,
+        21,
         24,
-        31,
-        34,
-        43
+        39
       ],
       "extra": [
-        3,
-        4,
-        10,
         12,
-        40
+        20,
+        37,
+        44,
+        55
       ]
     },
     "2030": {
