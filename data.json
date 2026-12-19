@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "19/12/2026 21:52:22",
+  "ultimo_aggiornamento": "20/12/2026 00:38:22",
   "millionday": {
     "13": {
       "giorno": "Sabato",
@@ -221,19 +221,19 @@
     ]
   },
   "superenalotto": {
-    "giorno": "Venerdì",
-    "data": "18/12/2026",
-    "concorso": 202,
+    "giorno": "Sabato",
+    "data": "19/12/2026",
+    "concorso": 203,
     "numeri": [
-      5,
-      6,
-      16,
-      20,
-      66,
-      67
+      13,
+      22,
+      41,
+      49,
+      63,
+      89
     ],
-    "jolly": 30,
-    "superstar": 81
+    "jolly": 54,
+    "superstar": 47
   },
   "superwinforlife": {
     "giorno": "Sabato",
@@ -264,15 +264,15 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Sabato",
-    "data": "19/12/2026",
-    "concorso": 353,
+    "giorno": "Venerdì",
+    "data": "18/12/2026",
+    "concorso": 352,
     "numeri": [
-      13,
+      3,
       15,
-      32,
-      34,
-      38
+      24,
+      25,
+      30
     ]
   },
   "eurojackpot": {
