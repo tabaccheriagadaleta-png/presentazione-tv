@@ -498,82 +498,148 @@ def parse_adm(
 
 
 def aggiorna_lotto_adm(dati):
-    """Recupera l'ultima estrazione Lotto e Simbolotto dall'archivio Xamig."""
-    html = get_text(URL_LOTTO)
-    soup = BeautifulSoup(html, "html.parser")
-    testo = soup.get_text(" ", strip=True)
+    """Recupera Lotto e Simbolotto dalla pagina archivio dell'estrazione.
 
-    intestazione = re.search(
-        r"Concorso\s+n[.]?\s*(\d+)\s+di\s+.*?(\d{2}/\d{2}/\d{4})",
-        testo,
-        re.I
-    )
-    if not intestazione:
-        raise RuntimeError("Numero concorso/data Lotto non trovati")
-
-    concorso = int(intestazione.group(1))
-    data_estrazione = intestazione.group(2)
-    data_dt = datetime.strptime(data_estrazione, "%d/%m/%Y").date()
-    oggi = datetime.now(ZoneInfo("Europe/Rome")).date()
-    if data_dt > oggi:
-        raise RuntimeError("La fonte Lotto ha restituito una data futura")
-
-    ruote = {}
-    for riga in soup.find_all("tr"):
-        celle = [c.get_text(" ", strip=True) for c in riga.find_all(["th", "td"])]
-        if len(celle) < 6:
-            continue
-        nome_ruota = celle[0].strip().title()
-        if nome_ruota not in [r.title() for r in RUOTE]:
-            continue
-        try:
-            numeri = [int(re.search(r"\d{1,2}", c).group()) for c in celle[1:6]]
-        except (AttributeError, ValueError):
-            continue
-        if len(numeri) == 5 and all(1 <= n <= 90 for n in numeri):
-            ruote[nome_ruota] = {
-                "numeri": numeri,
-                # Il Numero Oro del Lotto è il quinto estratto della ruota.
-                "oro": numeri[4]
-            }
-
-    mancanti = [r.title() for r in RUOTE if r.title() not in ruote]
-    if mancanti:
-        raise RuntimeError("Ruote Lotto mancanti: " + ", ".join(mancanti))
-
-    m_simbolotto = re.search(
-        r"Estratti\s+Simbolotto.*?associato\s+alla\s+ruota\s+di\s+([A-Za-zÀ-ÿ]+).*?"
-        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
-        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
-        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
-        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+.*?"
-        r"(\d{1,2})\s*[-–]\s*[A-Za-zÀ-ÿ]+",
-        testo,
-        re.I | re.S
-    )
-    if not m_simbolotto:
-        raise RuntimeError("I cinque numeri Simbolotto non sono stati trovati")
-
-    ruota_simbolotto = m_simbolotto.group(1).title()
-    simbolotto_numeri = [int(m_simbolotto.group(i)) for i in range(2, 7)]
-    if len(set(simbolotto_numeri)) != 5 or not all(1 <= n <= 45 for n in simbolotto_numeri):
-        raise RuntimeError("Combinazione Simbolotto non valida")
-
-    risultato = {
-        "lotto": {
-            "giorno": giorno_italiano(data_estrazione),
-            "data": data_estrazione,
-            "concorso": str(concorso),
-            "ruote": ruote
-        },
-        "simbolotto": {
-            "ruota": ruota_simbolotto,
-            "numeri": simbolotto_numeri,
-            "simboli": [SIMBOLI[n] for n in simbolotto_numeri]
-        }
+    La fonte Xamig usata in precedenza esponeva le ruote ma il formato del
+    Simbolotto è cambiato. Questa funzione legge una pagina datata che contiene
+    insieme le 11 ruote, i 5 numeri Simbolotto e la ruota del mese.
+    """
+    mesi = {
+        "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
+        "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
+        "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12
     }
 
-    # Protezione anti-regressione: non sostituire dati già più recenti.
+    oggi = datetime.now(ZoneInfo("Europe/Rome")).date()
+    pagina = None
+    data_dt = None
+    concorso = None
+    url_usato = None
+
+    # Cerca l'ultima pagina di estrazione disponibile (anche dopo festività).
+    for giorni_indietro in range(0, 8):
+        giorno_candidato = oggi - timedelta(days=giorni_indietro)
+        url = f"https://lottosestosenso.com/estrazioni/{giorno_candidato:%Y-%m-%d}/"
+        try:
+            html = get_text(url)
+            soup_candidato = BeautifulSoup(html, "html.parser")
+            testo_candidato = soup_candidato.get_text(" ", strip=True)
+            m_titolo = re.search(
+                r"Estrazione\s+n\.?\s*(\d+).*?(\d{1,2})\s+"
+                r"(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|"
+                r"settembre|ottobre|novembre|dicembre)\s+(\d{4})",
+                testo_candidato,
+                re.I
+            )
+            if not m_titolo:
+                continue
+
+            numero_concorso = int(m_titolo.group(1))
+            giorno = int(m_titolo.group(2))
+            mese = mesi[m_titolo.group(3).lower()]
+            anno = int(m_titolo.group(4))
+            data_pagina = date(anno, mese, giorno)
+            if data_pagina > oggi:
+                continue
+
+            # La pagina deve contenere la sezione Simbolotto: così evitiamo
+            # di accettare una pagina incompleta o non ancora pubblicata.
+            if "Simbolotto" not in testo_candidato:
+                continue
+
+            pagina = soup_candidato
+            data_dt = data_pagina
+            concorso = numero_concorso
+            url_usato = url
+            break
+        except Exception as e:
+            print("Fonte archivio Lotto non disponibile:", url, repr(e))
+
+    if pagina is None:
+        raise RuntimeError("Nessuna pagina recente completa Lotto/Simbolotto trovata negli ultimi 7 giorni")
+
+    data_estrazione = data_dt.strftime("%d/%m/%Y")
+    ruote = {}
+    ruote_attese = {r.title() for r in RUOTE}
+
+    # Le righe della prima tabella dell'estrazione riportano nome ruota + 5 numeri.
+    for riga in pagina.find_all("tr"):
+        celle = [c.get_text(" ", strip=True) for c in riga.find_all(["th", "td"])]
+        if len(celle) < 2:
+            continue
+        nome_ruota = celle[0].strip().title()
+        if nome_ruota not in ruote_attese:
+            continue
+        numeri = []
+        for cella in celle[1:]:
+            trovati = re.findall(r"\b\d{1,2}\b", cella)
+            if trovati:
+                numeri.extend(int(x) for x in trovati)
+        if len(numeri) >= 5:
+            numeri = numeri[:5]
+            if all(1 <= n <= 90 for n in numeri):
+                ruote[nome_ruota] = {"numeri": numeri, "oro": numeri[4]}
+
+    mancanti = [r for r in RUOTE if r.title() not in ruote]
+    if mancanti:
+        raise RuntimeError("Ruote mancanti nella pagina archivio: " + ", ".join(mancanti))
+
+    # Estrae i cinque numeri/simboli dalla lista immediatamente sotto il titolo Simbolotto.
+    intestazione_simbolotto = None
+    for nodo in pagina.find_all(["h2", "h3", "h4", "strong", "b"]):
+        if "simbolotto" in nodo.get_text(" ", strip=True).lower():
+            intestazione_simbolotto = nodo
+            break
+
+    coppie = []
+    if intestazione_simbolotto is not None:
+        lista = intestazione_simbolotto.find_next("ul")
+        if lista is not None:
+            for voce in lista.find_all("li", recursive=False):
+                m_voce = re.fullmatch(r"\s*(\d{1,2})\s+([A-Za-zÀ-ÿ'’]+)\s*", voce.get_text(" ", strip=True))
+                if m_voce:
+                    coppie.append((int(m_voce.group(1)), m_voce.group(2)))
+
+    if len(coppie) != 5:
+        testo = pagina.get_text(" ", strip=True)
+        m_sezione = re.search(
+            r"Simbolotto(.*?)Ruota\s+del\s+mese\s*:\s*([A-Za-zÀ-ÿ]+)",
+            testo,
+            re.I | re.S
+        )
+        if m_sezione:
+            coppie = [
+                (int(n), nome)
+                for n, nome in re.findall(
+                    r"(?:^|\s)(\d{1,2})\s+([A-Za-zÀ-ÿ'’]+)(?=\s|$)",
+                    m_sezione.group(1)
+                )
+            ][:5]
+            ruota_simbolotto = m_sezione.group(2).title()
+        else:
+            raise RuntimeError("Sezione Simbolotto o ruota del mese non trovata")
+    else:
+        testo = pagina.get_text(" ", strip=True)
+        m_ruota = re.search(r"Ruota\s+del\s+mese\s*:\s*([A-Za-zÀ-ÿ]+)", testo, re.I)
+        if not m_ruota:
+            raise RuntimeError("Ruota del mese Simbolotto non trovata")
+        ruota_simbolotto = m_ruota.group(1).title()
+
+    simbolotto_numeri = [n for n, _ in coppie]
+    if len(simbolotto_numeri) != 5 or len(set(simbolotto_numeri)) != 5 or not all(1 <= n <= 45 for n in simbolotto_numeri):
+        raise RuntimeError("I cinque numeri Simbolotto non sono validi: " + repr(simbolotto_numeri))
+
+    # I nomi visualizzati sono ricavati dalla tabella interna ufficiale 1-45;
+    # si controlla anche che coincidano con quelli pubblicati dalla pagina.
+    nomi_pagina = [nome.lower() for _, nome in coppie]
+    nomi_attesi = [SIMBOLI[n].lower() for n in simbolotto_numeri]
+    if nomi_pagina != nomi_attesi:
+        raise RuntimeError(
+            "I nomi dei simboli non corrispondono alla tabella 1-45: "
+            + repr(coppie)
+        )
+
+    # Protezione anti-regressione: non sovrascrivere una combinazione più recente.
     precedente = dati.get("lotto", {})
     if precedente.get("data"):
         try:
@@ -585,13 +651,23 @@ def aggiorna_lotto_adm(dati):
         except (ValueError, TypeError):
             pass
 
-    dati["lotto"] = risultato["lotto"]
-    dati["simbolotto"] = risultato["simbolotto"]
+    dati["lotto"] = {
+        "giorno": giorno_italiano(data_estrazione),
+        "data": data_estrazione,
+        "concorso": str(concorso),
+        "ruote": ruote
+    }
+    dati["simbolotto"] = {
+        "ruota": ruota_simbolotto,
+        "numeri": simbolotto_numeri,
+        "simboli": [SIMBOLI[n] for n in simbolotto_numeri]
+    }
 
     print(
         "Lotto OK:", concorso, data_estrazione,
         "- ruote:", len(ruote),
-        "- Simbolotto:", ruota_simbolotto, simbolotto_numeri
+        "- Simbolotto:", ruota_simbolotto, simbolotto_numeri,
+        "- fonte:", url_usato
     )
 
 
