@@ -584,62 +584,8 @@ def aggiorna_lotto_adm(dati):
     if mancanti:
         raise RuntimeError("Ruote mancanti nella pagina archivio: " + ", ".join(mancanti))
 
-    # Estrae i cinque numeri/simboli dalla lista immediatamente sotto il titolo Simbolotto.
-    intestazione_simbolotto = None
-    for nodo in pagina.find_all(["h2", "h3", "h4", "strong", "b"]):
-        if "simbolotto" in nodo.get_text(" ", strip=True).lower():
-            intestazione_simbolotto = nodo
-            break
-
-    coppie = []
-    if intestazione_simbolotto is not None:
-        lista = intestazione_simbolotto.find_next("ul")
-        if lista is not None:
-            for voce in lista.find_all("li", recursive=False):
-                m_voce = re.fullmatch(r"\s*(\d{1,2})\s+([A-Za-zÀ-ÿ'’]+)\s*", voce.get_text(" ", strip=True))
-                if m_voce:
-                    coppie.append((int(m_voce.group(1)), m_voce.group(2)))
-
-    if len(coppie) != 5:
-        testo = pagina.get_text(" ", strip=True)
-        m_sezione = re.search(
-            r"Simbolotto(.*?)Ruota\s+del\s+mese\s*:\s*([A-Za-zÀ-ÿ]+)",
-            testo,
-            re.I | re.S
-        )
-        if m_sezione:
-            coppie = [
-                (int(n), nome)
-                for n, nome in re.findall(
-                    r"(?:^|\s)(\d{1,2})\s+([A-Za-zÀ-ÿ'’]+)(?=\s|$)",
-                    m_sezione.group(1)
-                )
-            ][:5]
-            ruota_simbolotto = m_sezione.group(2).title()
-        else:
-            raise RuntimeError("Sezione Simbolotto o ruota del mese non trovata")
-    else:
-        testo = pagina.get_text(" ", strip=True)
-        m_ruota = re.search(r"Ruota\s+del\s+mese\s*:\s*([A-Za-zÀ-ÿ]+)", testo, re.I)
-        if not m_ruota:
-            raise RuntimeError("Ruota del mese Simbolotto non trovata")
-        ruota_simbolotto = m_ruota.group(1).title()
-
-    simbolotto_numeri = [n for n, _ in coppie]
-    if len(simbolotto_numeri) != 5 or len(set(simbolotto_numeri)) != 5 or not all(1 <= n <= 45 for n in simbolotto_numeri):
-        raise RuntimeError("I cinque numeri Simbolotto non sono validi: " + repr(simbolotto_numeri))
-
-    # I nomi visualizzati sono ricavati dalla tabella interna ufficiale 1-45;
-    # si controlla anche che coincidano con quelli pubblicati dalla pagina.
-    nomi_pagina = [nome.lower() for _, nome in coppie]
-    nomi_attesi = [SIMBOLI[n].lower() for n in simbolotto_numeri]
-    if nomi_pagina != nomi_attesi:
-        raise RuntimeError(
-            "I nomi dei simboli non corrispondono alla tabella 1-45: "
-            + repr(coppie)
-        )
-
-    # Protezione anti-regressione: non sovrascrivere una combinazione più recente.
+    # Prima salva il Lotto: un eventuale problema della fonte Simbolotto
+    # non deve impedire l'aggiornamento delle 11 ruote e del 10eLotto.
     precedente = dati.get("lotto", {})
     if precedente.get("data"):
         try:
@@ -657,18 +603,106 @@ def aggiorna_lotto_adm(dati):
         "concorso": str(concorso),
         "ruote": ruote
     }
-    dati["simbolotto"] = {
-        "ruota": ruota_simbolotto,
-        "numeri": simbolotto_numeri,
-        "simboli": [SIMBOLI[n] for n in simbolotto_numeri]
-    }
+    print("Lotto OK:", concorso, data_estrazione, "- ruote:", len(ruote), "- fonte:", url_usato)
 
-    print(
-        "Lotto OK:", concorso, data_estrazione,
-        "- ruote:", len(ruote),
-        "- Simbolotto:", ruota_simbolotto, simbolotto_numeri,
-        "- fonte:", url_usato
-    )
+    # Simbolotto: usa una pagina indipendente che espone i nomi dei simboli
+    # nelle descrizioni delle immagini (alt/title), evitando di leggere
+    # numeri casuali dal testo delle ruote.
+    try:
+        url_simbolotto = "https://www.agipronews.it/lotto/"
+        html_simbolotto = get_text(url_simbolotto)
+        soup_simbolotto = BeautifulSoup(html_simbolotto, "html.parser")
+        testo_simbolotto = soup_simbolotto.get_text(" ", strip=True)
+
+        intestazione = re.search(
+            r"Estrazione\s+N[.]?\s*(\d+)\s+del\s+(\d{1,2})[.]\s*(\d{1,2})[.]\s*(\d{4})",
+            testo_simbolotto,
+            re.I
+        )
+        if not intestazione:
+            # Alcune versioni della pagina possono usare slash invece dei punti.
+            intestazione = re.search(
+                r"Estrazione\s+N[.]?\s*(\d+)\s+del\s+(\d{1,2})[./](\d{1,2})[./](\d{4})",
+                testo_simbolotto,
+                re.I
+            )
+        if not intestazione:
+            raise RuntimeError("Data/concorso Simbolotto non riconosciuti su Agipronews")
+
+        concorso_simbolotto = int(intestazione.group(1))
+        data_simbolotto = date(
+            int(intestazione.group(4)),
+            int(intestazione.group(3)),
+            int(intestazione.group(2))
+        )
+        if concorso_simbolotto != concorso or data_simbolotto != data_dt:
+            raise RuntimeError(
+                "Lotto e Simbolotto non appartengono allo stesso concorso: "
+                f"Lotto {concorso}/{data_estrazione}, "
+                f"Simbolotto {concorso_simbolotto}/{data_simbolotto:%d/%m/%Y}"
+            )
+
+        ruota_match = re.search(
+            r"La\s+ruota\s+di\s+[a-zà-ÿ]+\s+è\s+([A-Za-zÀ-ÿ]+)|"
+            r"Ruota\s+del\s+mese\s*:?\s*([A-Za-zÀ-ÿ]+)",
+            testo_simbolotto,
+            re.I
+        )
+        if not ruota_match:
+            raise RuntimeError("Ruota del mese Simbolotto non trovata su Agipronews")
+        ruota_simbolotto = (ruota_match.group(1) or ruota_match.group(2)).title()
+
+        # Le immagini dei cinque simboli hanno alt/title del tipo
+        # 'Ragazzo 15 RAGAZZO'. Si riconoscono tramite il dizionario ufficiale.
+        coppie = []
+        viste = set()
+        for immagine in soup_simbolotto.find_all("img"):
+            descrizione = " ".join(
+                str(immagine.get(attributo, ""))
+                for attributo in ("alt", "title", "aria-label")
+            ).strip()
+            descrizione_lower = descrizione.lower()
+            for numero, nome in SIMBOLI.items():
+                if nome.lower() in descrizione_lower:
+                    if numero not in viste:
+                        coppie.append((numero, nome))
+                        viste.add(numero)
+                    break
+
+        if len(coppie) != 5:
+            # Fallback sul testo accessibile della pagina, se i simboli sono
+            # presenti come testo anziché come alt delle immagini.
+            testo_lower = testo_simbolotto.lower()
+            coppie_testo = []
+            for numero, nome in SIMBOLI.items():
+                if re.search(rf"\b{re.escape(nome.lower())}\b", testo_lower):
+                    # Il fallback è valido solo se la pagina riporta anche il
+                    # numero vicino al nome, non basta una menzione generica.
+                    pattern_nome_numero = rf"(?:\b{numero}\b\s*[-:]?\s*{re.escape(nome.lower())}|{re.escape(nome.lower())}\s*[-:]?\s*\b{numero}\b)"
+                    if re.search(pattern_nome_numero, testo_lower):
+                        coppie_testo.append((numero, nome))
+            coppie = coppie_testo
+
+        simbolotto_numeri = [numero for numero, _ in coppie]
+        if (len(simbolotto_numeri) != 5 or len(set(simbolotto_numeri)) != 5
+                or not all(1 <= numero <= 45 for numero in simbolotto_numeri)):
+            raise RuntimeError("Agipronews non ha restituito cinque simboli validi: " + repr(coppie))
+
+        dati["simbolotto"] = {
+            "ruota": ruota_simbolotto,
+            "numeri": simbolotto_numeri,
+            "simboli": [SIMBOLI[numero] for numero in simbolotto_numeri]
+        }
+        print(
+            "Simbolotto OK:", concorso_simbolotto, data_estrazione,
+            "- ruota:", ruota_simbolotto,
+            "- numeri:", simbolotto_numeri,
+            "- simboli:", dati["simbolotto"]["simboli"],
+            "- fonte:", url_simbolotto
+        )
+    except Exception as e:
+        print("ATTENZIONE Simbolotto: Lotto aggiornato, Simbolotto non modificato:", repr(e))
+
 
 
 # --------------------------------------------------
