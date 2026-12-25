@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "25/12/2026 18:27:50",
+  "ultimo_aggiornamento": "25/12/2026 20:59:56",
   "millionday": {
     "13": {
       "giorno": "Venerdì",
@@ -21,22 +21,22 @@
       ]
     },
     "2030": {
-      "giorno": "Giovedì",
-      "data": "24/12/2026",
-      "concorso": 716,
+      "giorno": "Venerdì",
+      "data": "25/12/2026",
+      "concorso": 718,
       "numeri": [
-        2,
-        5,
-        15,
-        17,
-        30
+        1,
+        9,
+        11,
+        20,
+        45
       ],
       "extra": [
-        7,
-        16,
-        19,
-        26,
-        43
+        14,
+        21,
+        22,
+        33,
+        44
       ]
     }
   },
@@ -228,18 +228,18 @@
     "superstar": 57
   },
   "superwinforlife": {
-    "giorno": "Giovedì",
-    "data": "24/12/2026",
-    "concorso": 205,
+    "giorno": "Venerdì",
+    "data": "25/12/2026",
+    "concorso": 206,
     "numeri": [
-      2,
-      24,
+      11,
+      22,
       29,
-      42,
-      47,
-      61,
-      65,
-      72
+      33,
+      36,
+      63,
+      81,
+      90
     ]
   },
   "sivincetutto": {
@@ -256,31 +256,31 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Giovedì",
-    "data": "24/12/2026",
-    "concorso": 358,
+    "giorno": "Venerdì",
+    "data": "25/12/2026",
+    "concorso": 359,
     "numeri": [
-      14,
-      19,
-      24,
-      35,
+      2,
+      6,
+      16,
+      17,
       36
     ]
   },
   "eurojackpot": {
-    "giorno": "Martedì",
-    "data": "22/12/2026",
-    "concorso": 103,
+    "giorno": "Venerdì",
+    "data": "25/12/2026",
+    "concorso": 104,
     "numeri": [
-      3,
-      17,
-      19,
+      8,
+      29,
       34,
-      43
+      44,
+      49
     ],
     "euronumeri": [
-      9,
-      12
+      2,
+      6
     ]
   }
 }
