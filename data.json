@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "28/12/2026 14:44:57",
+  "ultimo_aggiornamento": "28/12/2026 22:17:12",
   "millionday": {
     "13": {
       "giorno": "Lunedì",
@@ -21,54 +21,54 @@
       ]
     },
     "2030": {
-      "giorno": "Domenica",
-      "data": "27/12/2026",
-      "concorso": 722,
+      "giorno": "Lunedì",
+      "data": "28/12/2026",
+      "concorso": 724,
       "numeri": [
-        10,
-        33,
-        34,
-        39,
-        53
+        5,
+        24,
+        51,
+        52,
+        55
       ],
       "extra": [
-        4,
-        7,
-        16,
-        43,
-        55
+        10,
+        14,
+        21,
+        53,
+        54
       ]
     }
   },
   "lotto": {
-    "giorno": "Giovedì",
-    "data": "24/12/2026",
-    "concorso": "205",
+    "giorno": "Lunedì",
+    "data": "28/12/2026",
+    "concorso": "206",
     "ruote": {
       "Bari": {
         "numeri": [
-          1,
-          4,
-          2,
-          3,
-          8
+          9,
+          55,
+          42,
+          88,
+          44
         ],
-        "oro": 8
+        "oro": 44
       },
       "Cagliari": {
         "numeri": [
-          7,
-          47,
-          64,
-          35,
-          73
+          4,
+          1,
+          2,
+          3,
+          5
         ],
-        "oro": 73
+        "oro": 5
       },
       "Firenze": {
         "numeri": [
-          3,
-          2,
+          4,
+          1,
           3,
           2,
           7
@@ -77,83 +77,83 @@
       },
       "Genova": {
         "numeri": [
-          87,
-          88,
-          88,
-          89,
+          2,
+          3,
+          2,
+          3,
           1
         ],
         "oro": 1
       },
       "Milano": {
         "numeri": [
-          24,
-          60,
-          24,
-          78,
-          36
+          2,
+          3,
+          2,
+          3,
+          6
         ],
-        "oro": 36
+        "oro": 6
       },
       "Napoli": {
         "numeri": [
-          1,
-          4,
           3,
           2,
-          1
+          3,
+          2,
+          4
         ],
-        "oro": 1
+        "oro": 4
       },
       "Palermo": {
         "numeri": [
-          2,
-          20,
-          29,
-          21,
-          22
+          9,
+          27,
+          9,
+          81,
+          18
         ],
-        "oro": 22
+        "oro": 18
       },
       "Roma": {
         "numeri": [
-          2,
           3,
           2,
-          3,
-          1
+          1,
+          4,
+          7
         ],
-        "oro": 1
+        "oro": 7
       },
       "Torino": {
         "numeri": [
           3,
           2,
+          2,
+          3,
+          3
+        ],
+        "oro": 3
+      },
+      "Venezia": {
+        "numeri": [
+          1,
+          4,
           3,
           2,
           6
         ],
         "oro": 6
       },
-      "Venezia": {
-        "numeri": [
-          19,
-          88,
-          67,
-          88,
-          21
-        ],
-        "oro": 21
-      },
       "Nazionale": {
         "numeri": [
-          22,
-          84,
-          56,
-          84,
-          28
+          1,
+          4,
+          4,
+          1,
+          2
         ],
-        "oro": 28
+        "oro": 2
       }
     }
   },
@@ -198,48 +198,48 @@
   "simbolotto": {
     "ruota": "Venezia",
     "numeri": [
-      16,
-      2,
-      3,
+      11,
+      30,
+      9,
       21,
-      30
+      39
     ],
     "simboli": [
-      "Naso",
-      "Mela",
-      "Gatta",
+      "Topi",
+      "Cacio",
+      "Culla",
       "Lupo",
-      "Cacio"
+      "Forbici"
     ]
   },
   "superenalotto": {
-    "giorno": "Giovedì",
-    "data": "24/12/2026",
-    "concorso": 206,
+    "giorno": "Lunedì",
+    "data": "28/12/2026",
+    "concorso": 207,
     "numeri": [
-      42,
-      46,
-      52,
-      55,
+      10,
+      18,
       60,
-      74
+      65,
+      85,
+      89
     ],
-    "jolly": 21,
-    "superstar": 57
+    "jolly": 86,
+    "superstar": 21
   },
   "superwinforlife": {
-    "giorno": "Domenica",
-    "data": "27/12/2026",
-    "concorso": 208,
+    "giorno": "Lunedì",
+    "data": "28/12/2026",
+    "concorso": 209,
     "numeri": [
-      8,
-      9,
-      25,
-      51,
-      59,
-      72,
-      74,
-      84
+      12,
+      14,
+      23,
+      27,
+      34,
+      48,
+      60,
+      66
     ]
   },
   "sivincetutto": {
@@ -256,15 +256,15 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Domenica",
-    "data": "27/12/2026",
-    "concorso": 361,
+    "giorno": "Lunedì",
+    "data": "28/12/2026",
+    "concorso": 362,
     "numeri": [
-      10,
-      17,
-      20,
+      8,
       23,
-      30
+      26,
+      29,
+      35
     ]
   },
   "eurojackpot": {
