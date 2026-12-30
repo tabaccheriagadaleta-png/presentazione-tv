@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "30/12/2026 19:12:55",
+  "ultimo_aggiornamento": "30/12/2026 21:51:15",
   "millionday": {
     "13": {
       "giorno": "Mercoledì",
@@ -21,139 +21,139 @@
       ]
     },
     "2030": {
-      "giorno": "Martedì",
-      "data": "29/12/2026",
-      "concorso": 726,
+      "giorno": "Mercoledì",
+      "data": "30/12/2026",
+      "concorso": 728,
       "numeri": [
-        30,
+        15,
+        21,
         38,
-        43,
-        54,
+        46,
         55
       ],
       "extra": [
-        24,
-        25,
-        32,
-        35,
-        46
+        7,
+        10,
+        34,
+        48,
+        54
       ]
     }
   },
   "lotto": {
-    "giorno": "Martedì",
-    "data": "29/12/2026",
-    "concorso": "207",
+    "giorno": "Mercoledì",
+    "data": "30/12/2026",
+    "concorso": "208",
     "ruote": {
       "Bari": {
         "numeri": [
-          65,
-          71,
-          71,
-          77,
+          3,
+          2,
+          2,
+          3,
+          7
+        ],
+        "oro": 7
+      },
+      "Cagliari": {
+        "numeri": [
+          4,
+          1,
+          4,
+          1,
+          1
+        ],
+        "oro": 1
+      },
+      "Firenze": {
+        "numeri": [
+          3,
+          2,
+          2,
+          3,
+          2
+        ],
+        "oro": 2
+      },
+      "Genova": {
+        "numeri": [
+          3,
+          2,
+          3,
+          2,
           6
         ],
         "oro": 6
       },
-      "Cagliari": {
+      "Milano": {
         "numeri": [
-          33,
-          55,
-          55,
-          77,
-          22
-        ],
-        "oro": 22
-      },
-      "Firenze": {
-        "numeri": [
-          16,
-          50,
-          50,
-          84,
+          17,
+          51,
+          51,
+          85,
           34
         ],
         "oro": 34
       },
-      "Genova": {
-        "numeri": [
-          8,
-          44,
-          43,
-          79,
-          36
-        ],
-        "oro": 36
-      },
-      "Milano": {
-        "numeri": [
-          4,
-          1,
-          1,
-          4,
-          8
-        ],
-        "oro": 8
-      },
       "Napoli": {
         "numeri": [
           2,
-          3,
-          2,
-          3,
-          5
+          23,
+          29,
+          59,
+          48
         ],
-        "oro": 5
+        "oro": 48
       },
       "Palermo": {
         "numeri": [
-          2,
-          3,
-          2,
-          3,
-          5
+          6,
+          42,
+          16,
+          43,
+          4
         ],
-        "oro": 5
+        "oro": 4
       },
       "Roma": {
         "numeri": [
-          19,
-          71,
-          33,
-          71,
-          38
+          2,
+          3,
+          1,
+          4,
+          6
         ],
-        "oro": 38
+        "oro": 6
       },
       "Torino": {
         "numeri": [
-          14,
-          62,
-          20,
-          62,
-          42
+          8,
+          80,
+          89,
+          85,
+          86
         ],
-        "oro": 42
+        "oro": 86
       },
       "Venezia": {
         "numeri": [
-          16,
-          63,
-          20,
-          63,
-          43
+          1,
+          4,
+          3,
+          2,
+          1
         ],
-        "oro": 43
+        "oro": 1
       },
       "Nazionale": {
         "numeri": [
-          24,
-          46,
-          46,
-          68,
-          22
+          5,
+          89,
+          83,
+          89,
+          6
         ],
-        "oro": 22
+        "oro": 6
       }
     }
   },
@@ -163,57 +163,49 @@
       2,
       3,
       4,
+      6,
+      7,
       8,
-      14,
       16,
-      19,
-      20,
-      33,
+      17,
+      23,
+      29,
+      34,
+      42,
       43,
-      44,
-      50,
-      55,
-      62,
-      63,
-      65,
-      71,
-      77,
-      84
+      48,
+      51,
+      59,
+      80,
+      85,
+      89
     ],
-    "oro": 65,
+    "oro": 3,
     "doppio_oro": [
-      65,
-      71
+      3,
+      2
     ],
     "extra": [
       5,
-      6,
-      22,
-      24,
-      34,
-      36,
-      38,
-      42,
-      46,
-      68,
-      79
+      83,
+      86
     ]
   },
   "simbolotto": {
     "ruota": "Venezia",
     "numeri": [
-      16,
-      45,
-      19,
-      5,
-      29
+      39,
+      28,
+      33,
+      42,
+      1
     ],
     "simboli": [
-      "Naso",
-      "Rondine",
-      "Risata",
-      "Mano",
-      "Diamante"
+      "Forbici",
+      "Ombrello",
+      "Elica",
+      "Caffè",
+      "Italia"
     ]
   },
   "superenalotto": {
@@ -232,18 +224,18 @@
     "superstar": 63
   },
   "superwinforlife": {
-    "giorno": "Martedì",
-    "data": "29/12/2026",
-    "concorso": 210,
+    "giorno": "Mercoledì",
+    "data": "30/12/2026",
+    "concorso": 211,
     "numeri": [
-      2,
-      7,
-      8,
-      50,
-      74,
-      77,
-      85,
-      90
+      5,
+      23,
+      29,
+      44,
+      45,
+      46,
+      69,
+      73
     ]
   },
   "sivincetutto": {
