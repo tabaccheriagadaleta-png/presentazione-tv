@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "31/12/2026 13:45:55",
+  "ultimo_aggiornamento": "31/12/2026 19:20:04",
   "millionday": {
     "13": {
       "giorno": "Giovedì",
@@ -209,19 +209,19 @@
     ]
   },
   "superenalotto": {
-    "giorno": "Martedì",
-    "data": "29/12/2026",
-    "concorso": 208,
+    "giorno": "Giovedì",
+    "data": "31/12/2026",
+    "concorso": 209,
     "numeri": [
-      18,
-      42,
-      57,
-      66,
-      73,
-      74
+      20,
+      39,
+      44,
+      76,
+      84,
+      86
     ],
-    "jolly": 8,
-    "superstar": 63
+    "jolly": 43,
+    "superstar": 23
   },
   "superwinforlife": {
     "giorno": "Mercoledì",
