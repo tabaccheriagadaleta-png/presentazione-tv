@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "31/12/2026 21:59:07",
+  "ultimo_aggiornamento": "01/01/2027 00:09:10",
   "millionday": {
     "13": {
       "giorno": "Giovedì",
@@ -257,15 +257,15 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Mercoledì",
-    "data": "30/12/2026",
-    "concorso": 364,
+    "giorno": "Giovedì",
+    "data": "31/12/2026",
+    "concorso": 365,
     "numeri": [
-      17,
+      7,
+      21,
       27,
       29,
-      33,
-      39
+      30
     ]
   },
   "eurojackpot": {
