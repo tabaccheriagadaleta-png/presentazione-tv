@@ -1,5 +1,5 @@
 {
-  "ultimo_aggiornamento": "01/01/2027 19:40:12",
+  "ultimo_aggiornamento": "01/01/2027 22:25:17",
   "millionday": {
     "13": {
       "giorno": "Venerdì",
@@ -21,22 +21,22 @@
       ]
     },
     "2030": {
-      "giorno": "Giovedì",
-      "data": "31/12/2026",
-      "concorso": 730,
+      "giorno": "Venerdì",
+      "data": "01/01/2027",
+      "concorso": 0,
       "numeri": [
-        13,
-        15,
-        23,
-        26,
-        28
+        2,
+        7,
+        14,
+        36,
+        47
       ],
       "extra": [
-        2,
-        11,
-        17,
-        21,
-        49
+        10,
+        22,
+        25,
+        30,
+        38
       ]
     }
   },
@@ -229,17 +229,17 @@
     "superstar": 23
   },
   "superwinforlife": {
-    "giorno": "Giovedì",
-    "data": "31/12/2026",
-    "concorso": 212,
+    "giorno": "Venerdì",
+    "data": "01/01/2027",
+    "concorso": 1,
     "numeri": [
-      10,
+      11,
       12,
-      29,
-      33,
-      40,
-      42,
-      73,
+      17,
+      31,
+      50,
+      58,
+      64,
       85
     ]
   },
@@ -257,31 +257,31 @@
     ]
   },
   "vincicasa": {
-    "giorno": "Giovedì",
-    "data": "31/12/2026",
-    "concorso": 365,
+    "giorno": "Venerdì",
+    "data": "01/01/2027",
+    "concorso": 1,
     "numeri": [
-      7,
-      21,
-      27,
-      29,
-      30
+      2,
+      28,
+      35,
+      37,
+      40
     ]
   },
   "eurojackpot": {
-    "giorno": "Martedì",
-    "data": "29/12/2026",
-    "concorso": 105,
+    "giorno": "Venerdì",
+    "data": "01/01/2027",
+    "concorso": 106,
     "numeri": [
-      6,
-      7,
-      21,
-      35,
-      47
+      11,
+      20,
+      24,
+      40,
+      49
     ],
     "euronumeri": [
-      4,
-      12
+      2,
+      10
     ]
   }
 }
